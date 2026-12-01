@@ -12,7 +12,7 @@ SMALL = [
     "README.md", "sessions.parquet", "repositories.parquet",
     "session_logs.parquet", "checkpoints.parquet", "context_events.parquet",
     "skill_definitions.parquet", "skill_invocations.parquet",
-    "subagent_tasks.parquet",
+    "subagent_tasks.parquet", "commits.parquet",
 ]
 
 p = argparse.ArgumentParser()
