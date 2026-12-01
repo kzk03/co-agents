@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.9.5-python3.11-bookworm-slim
+FROM ghcr.io/astral-sh/uv:0.9.5-python3.14-bookworm-slim
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_LINK_MODE=copy \
     UV_CACHE_DIR=/tmp/uv-cache \

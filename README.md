@@ -135,7 +135,7 @@ co-agents/
 docker compose run --rm -T app python <スクリプト>
 ```
 
-図を描くもの(`figures.py`・`signals_figures.py`)は `uv run --with japanize-matplotlib python <スクリプト>` で動かす(各ファイルの先頭に書いてある)。
+図を描くもの(`figures.py`・`signals_figures.py`)は、matplotlib の設定の置き場として `-e MPLCONFIGDIR=/tmp/mpl` を付ける。日本語フォントは `matplotlib-fontja` で入る。
 
 ### pipeline の実行順
 

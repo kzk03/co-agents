@@ -1,5 +1,5 @@
 """簡単な Markdown(見出し・段落・箇条書き・表・画像・太字・コード)を、日本語の PDF にする。
-実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc app uv run --with reportlab --with japanize-matplotlib python lib/md2pdf.py docs/X.md
+実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc app uv run --with reportlab python lib/md2pdf.py docs/X.md
 出力: 同じ場所の X.pdf
 """
 import html
@@ -17,9 +17,9 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-import japanize_matplotlib  # IPAexGothic を埋め込むために使う
+import matplotlib_fontja  # IPAexGothic を埋め込むために使う
 
-FONT = Path(japanize_matplotlib.__file__).parent / "fonts" / "ipaexg.ttf"
+FONT = Path(matplotlib_fontja.__file__).parent / "fonts" / "ipaexg.ttf"
 pdfmetrics.registerFont(TTFont("IPAexG", str(FONT)))
 F = "IPAexG"
 INK, INK2, RULE, HEAD = colors.HexColor("#1a1a19"), colors.HexColor("#52514e"), colors.HexColor("#d9d8d3"), colors.HexColor("#f1f0ec")

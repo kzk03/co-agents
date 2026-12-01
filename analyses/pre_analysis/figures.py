@@ -3,12 +3,12 @@
 対象: entireio/cli 以外、計画承認・質問を除く Claude Code のツール呼び出し。
 「止められた」= 拒否または中断(outcome != 'ok')。population_model.py と同じ定義。
 出力: docs/figs/*.png
-実行: docker compose run --rm -T app uv run --with japanize-matplotlib python analyses/pre_analysis/figures.py
+実行: docker compose run --rm -T -e MPLCONFIGDIR=/tmp/mpl app python analyses/pre_analysis/figures.py
 """
 from pathlib import Path
 
 import duckdb
-import japanize_matplotlib  # noqa: F401  日本語フォント
+import matplotlib_fontja  # noqa: F401  日本語フォント
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd

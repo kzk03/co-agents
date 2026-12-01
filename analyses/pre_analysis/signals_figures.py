@@ -1,9 +1,9 @@
 """事前分析 ①② の図(signals_overview.py の出力から)。
 実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc -e MPLCONFIGDIR=/tmp/mpl app \
-        uv run --with japanize-matplotlib python analyses/pre_analysis/signals_figures.py
+        python analyses/pre_analysis/signals_figures.py
 出力: docs/figs/pre1_sessions_with_signal.png, docs/figs/pre2_by_mode.png
 """
-import japanize_matplotlib  # noqa: F401
+import matplotlib_fontja  # noqa: F401
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
