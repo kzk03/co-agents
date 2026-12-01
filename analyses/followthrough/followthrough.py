@@ -11,7 +11,7 @@
   そのまま実行 / 変えて実行(C のみ。コマンドの骨格が違う) / また止められた / 実行されなかった / 返事なし(C のみ)
 限界: 人が自分で実行した場合は「実行されなかった」に入る。A の対象の行為は語で決めるので、問いでない文も混ざる。
 出力: data/derived/followthrough.parquet、data/derived/followthrough_samples.csv(確認用の抜き出し)
-実行: docker compose run --rm -T app uv run python scripts/22_followthrough.py
+実行: docker compose run --rm -T app python analyses/followthrough/followthrough.py
 """
 import re
 import sys
@@ -20,7 +20,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "scripts")
+sys.path.insert(0, "lib")
 from actions import skeleton  # noqa: E402
 
 K_LIST = [1, 3]

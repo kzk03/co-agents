@@ -5,7 +5,7 @@
                 ("the user said:" 以降があれば feedback として保存)
                 ※ 直後の "[Request interrupted by user for tool use]" は拒否に付随する行なので別に数えない
   interrupted : tool_result に "Request interrupted by user"(実行中の中断)
-行為の分類: Bash は scripts/actions.py、それ以外はツール名で決める。
+行為の分類: Bash は lib/actions.py、それ以外はツール名で決める。
 出力: data/derived/tool_calls.parquet   1 行 = 1 ツール呼び出し
 """
 import sys
@@ -13,7 +13,7 @@ import sys
 import duckdb
 import pandas as pd
 
-sys.path.insert(0, "scripts")
+sys.path.insert(0, "lib")
 from actions import classify_command  # noqa: E402
 
 C = "'data/swe-chat/conversations.parquet'"

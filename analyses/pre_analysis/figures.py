@@ -1,9 +1,9 @@
 """事前分析の図(MTG 報告用)。
 
 対象: entireio/cli 以外、計画承認・質問を除く Claude Code のツール呼び出し。
-「止められた」= 拒否または中断(outcome != 'ok')。14 と同じ定義。
+「止められた」= 拒否または中断(outcome != 'ok')。population_model.py と同じ定義。
 出力: docs/figs/*.png
-実行: docker compose run --rm -T app uv run --with japanize-matplotlib python scripts/16_figures.py
+実行: docker compose run --rm -T app uv run --with japanize-matplotlib python analyses/pre_analysis/figures.py
 """
 from pathlib import Path
 
@@ -134,7 +134,7 @@ ax.set_title("図4 重い行為の多くは、頼まれていないときに止�
 fig.tight_layout()
 fig.savefig(OUT / "fig4_requested.png", dpi=200)
 
-# ---- 図 5: ロジスティック回帰のオッズ比(14 の結果) ----
+# ---- 図 5: ロジスティック回帰のオッズ比(population_model.py の結果) ----
 pm = pd.read_csv("data/derived/population_model.csv", index_col=0)
 rows = []
 for k, r in pm.iterrows():

@@ -1,5 +1,5 @@
 """簡単な Markdown(見出し・段落・箇条書き・表・画像・太字・コード)を、日本語の PDF にする。
-実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc app uv run --with reportlab --with japanize-matplotlib python scripts/md2pdf.py docs/X.md
+実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc app uv run --with reportlab --with japanize-matplotlib python lib/md2pdf.py docs/X.md
 出力: 同じ場所の X.pdf
 """
 import html

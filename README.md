@@ -114,7 +114,49 @@ AI に開発を任せるときの「判断」(誰が決めるか)の研究の作
 
 ```
 co-agents/
-├── data/    # 生データ(git 管理外。取り直す)
-├── docs/    # メモ(git 管理外)
-└── scripts/ # 分析のコード
+├── pipeline/                 # 共通の表を作る(data/derived/ に出力)
+├── analyses/
+│   ├── pre_analysis/         # 事前分析(中間発表の事前分析 1〜3・課題 2 の図)
+│   └── followthrough/        # 本分析 1: 聞いた・止められた行為が、その後に行われたか
+├── lib/                      # 共通部品(行為の分類 actions.py、md2pdf.py)
+├── data/                     # 生データと中間の表(サーバーのみ、git 管理外)
+│   ├── swe-chat/  repos/  derived/
+└── docs/                     # メモ(git 管理外)
+    ├── research/             # 研究の案・壁打ちの記録・タスク
+    ├── results/              # 結果のメモ
+    ├── papers/  figs/  slides/  inspection/  pilot/
 ```
+
+## 5. 実行
+
+サーバー(`/mnt/data1/kazuki-h/co-agents`)で、リポジトリの直下から Docker で動かす。
+
+```sh
+docker compose run --rm -T app python <スクリプト>
+```
+
+図を描くもの(`figures.py`・`signals_figures.py`)は `uv run --with japanize-matplotlib python <スクリプト>` で動かす(各ファイルの先頭に書いてある)。
+
+### pipeline の実行順
+
+上から順に動かす。後のものは前の出力を読む。
+
+| 順 | スクリプト | 出力(data/derived/) |
+|---|---|---|
+| 1 | `pipeline/download.py` | `data/swe-chat/`(SWE-chat 本体) |
+| 2 | `pipeline/clone_repos.py` | `data/repos/`(全リポジトリ) |
+| 3 | `pipeline/defs_at_session.py` | `session_defs.parquet`(セッション時点の定義ファイル) |
+| 4 | `pipeline/settings_at_session.py` | `session_settings.parquet`(権限設定) |
+| 5 | `pipeline/tool_calls.py` | `tool_calls.parquet`(1 呼び出し 1 行、行為の分類と拒否・中断) |
+| 6 | `pipeline/permission_mode.py` | `tool_calls_mode.parquet`(＋権限モード) |
+| 7 | `pipeline/conditions.py` | `tool_calls_cond.parquet`(＋条件。分析はほぼこれを読む) |
+
+### 分析
+
+| スクリプト | 中身 |
+|---|---|
+| `analyses/pre_analysis/signals_overview.py` → `signals_figures.py` | 人の判断の信号がどれだけ・どこに出るか(課題 2 の図) |
+| `analyses/pre_analysis/two_agents.py` | Claude Code と Codex の比較 |
+| `analyses/pre_analysis/population_model.py` → `figures.py` | 行為・条件ごとの止められやすさ(事前分析 1・2 の図) |
+| `analyses/pre_analysis/common_rules.py` | 共通の規則を前半で作り後半で当てる(事前分析 3) |
+| `analyses/followthrough/followthrough.py` | 聞いた・止められた行為が、その後に行われたか(本分析 1) |

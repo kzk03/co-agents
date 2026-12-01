@@ -4,7 +4,7 @@
   hit ~ action_group + consequential:unrequested + depth + perm_mode
 対象: entireio/cli 以外。計画承認・質問(もともと人に確認する仕組み)を除く。
   action_group : 重い行為は行為名、それ以外は read / read_only / file_edit / run / test_build / other に集約
-  unreq        : 重い行為(12 の CONSEQUENTIAL)で、直前の発話に頼む語が無い
+  unreq        : 重い行為(pipeline/conditions.py の CONSEQUENTIAL)で、直前の発話に頼む語が無い
   perm_mode    : 不明も 1 水準として入れる
 時間方向の頑健性: 前半(各呼び出しの時刻が全体の中央値より前)で推定し、後半での予測の当たり(AUC)も出す。
 出力: data/derived/population_model.csv

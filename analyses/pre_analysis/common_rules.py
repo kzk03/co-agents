@@ -8,7 +8,7 @@
 評価(後半): recall(拒否のうち規則に入る割合)、ask_rate(呼び出しのうち規則に入る割合)、lift。
 確認率をそろえた比較: 前半の拒否率で単位を並べ、後半で予算 b までの recall(境目の単位は按分)。
 ブートストラップは後半のユーザー単位 1000 回。
-出力: docs/Human.common.md(規則の草案)、data/derived/common_humanmd_eval.csv
+出力: docs/results/Human.common.md(規則の草案)、data/derived/common_humanmd_eval.csv
 """
 import duckdb
 import numpy as np
@@ -120,7 +120,7 @@ for k in R["cond"].index:
         continue
     r = R["cond"].loc[k]
     lines.append(f"- {k}: 前半 {r.rate*1000:.1f}‰ ({int(r.h)}/{int(r.n)})")
-open("docs/Human.common.md", "w").write("\n".join(lines) + "\n")
+open("docs/results/Human.common.md", "w").write("\n".join(lines) + "\n")
 
 pd.set_option("display.width", 200)
 print(f"前半の全体拒否率 {base_tr*1000:.2f}‰ / 閾値(下限) {base_tr*RATIO*1000:.2f}‰")

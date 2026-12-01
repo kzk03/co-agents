@@ -1,6 +1,6 @@
-"""事前分析 ①② の図(17 の出力から)。
+"""事前分析 ①② の図(signals_overview.py の出力から)。
 実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc -e MPLCONFIGDIR=/tmp/mpl app \
-        uv run --with japanize-matplotlib python scripts/18_signals_figures.py
+        uv run --with japanize-matplotlib python analyses/pre_analysis/signals_figures.py
 出力: docs/figs/pre1_sessions_with_signal.png, docs/figs/pre2_by_mode.png
 """
 import japanize_matplotlib  # noqa: F401
@@ -63,7 +63,7 @@ fig.tight_layout()
 fig.savefig("docs/figs/pre2_by_mode.png", dpi=200)
 print("ok")
 
-# ---- 図C: Claude Code と Codex の比較(19 の出力) ----
+# ---- 図C: Claude Code と Codex の比較(two_agents.py の出力) ----
 ta = pd.read_csv("data/derived/two_agents_overview.csv")
 sig = [("中断", "中断"), ("押し返し rejection", "発話での押し返し\n(rejection)"),
        ("はっきり止めた(中断 or 押し返し rejection)", "はっきり止めた\n(どちらか)")]
