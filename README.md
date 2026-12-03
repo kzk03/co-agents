@@ -27,7 +27,7 @@ AI に開発を任せるときの「判断」(誰が決めるか)の研究の作
 
 1. **定める**: Human.md に書くべき判断とは何か、どう書くかの基準を、実際の介入をもとに定める。
 2. **抽出する**: 対話ログから、その基準に沿って判断を抽出し、Human.md を作る手法を作る。
-3. **評価する**: 抽出の精度と、実際の運用での有用性を示す。
+3. **評価する**: 抽出の精度と、後の介入を先取りできるかを示す(評価はログの上で行い、ユーザー実験やアンケートはしない)。
 
 ```
 対話ログ(却下・中断・押し返し・「CLAUDE.md に書いて」)
@@ -63,7 +63,7 @@ AI に開発を任せるときの「判断」(誰が決めるか)の研究の作
 
 ### 評価の考え方
 
-- **小規模な正解**: 人手 2 名で、対話ログの判断に注釈する。
+- **小規模な正解**: 著者 1 人が、対話ログの判断に注釈する(100〜200 件)。LLM の判定をこれと比べて検証し、時間をおいて自分で付け直してぶれも確かめる。
 - **大規模な自動評価(時系列での分割)**: ある時点までのログから抽出し、それより後に人が実際に定義ファイルに足した規則や、後の却下・押し返しにどれだけ当たるかを見る。草案の合成データの役割(大規模な評価)を、実データで置き換える。
 - **再実行による評価はしない**: 当時のリポジトリの状態を再現できないため。
 
@@ -89,12 +89,20 @@ AI に開発を任せるときの「判断」(誰が決めるか)の研究の作
 - **補助**: AIDev(MSR 2026、Hugging Face `hao-li/AIDev`)
   - エージェントが作った PR。チームのリポジトリの定義ファイルと比べるために使う。
 
+### 今の到達点(2026-12-02 夜)
+
+- 主な結果と、確かめの強さ: `docs/results/claims.md`(主張の台帳)
+- 分析ごとの数字: `docs/results/results_2026-12-03.md`
+- 研究の筋のメモ(内部用): `docs/story/doc/story_2026-12-02.md`
+- 作業の経緯: `docs/research/worklog.md`
+- 要点: 止めることは「やるな」より「直せ・方向を変えろ」の合図で、止めたままにするのは 6%。前もって書ける「人に残す判断」は少ない。一方、同じ人は同じもの(とくにプログラム単位)を繰り返し止め、それは次のセッションにも定義ファイルにも持ち越されない(書き残しても止める率は下がらない)。
+
 ## 2. やり直すときの注意
 
 - 定義ファイルは、セッション当時の版で照合する。いまの版とは 7 割で違う。版は GitHub のコミット履歴から復元できる。
 - `entireio/cli` を除いた値を必ず併記する。
 - 正規表現や単語の一致による分類と照合は誤りが多い。最終的な判定は人が確かめる。
-- 正解は人手 2 名で作る。LLM どうしの一致では足りない。
+- 正解は著者 1 人の目視で作る(2 人目の注釈者は置かない)。LLM どうしの一致では足りないので、必ず人の判定と比べる。主な主張は、人の判定ではなく後の行動(後の拒否、定義ファイルへの追記)で測る。
 
 ## 3. 最初のパイロット
 
@@ -114,7 +122,84 @@ AI に開発を任せるときの「判断」(誰が決めるか)の研究の作
 
 ```
 co-agents/
-├── data/    # 生データ(git 管理外。取り直す)
-├── docs/    # メモ(git 管理外)
-└── scripts/ # 分析のコード
+├── pipeline/                 # 共通の表を作る(data/derived/ に出力)
+├── analyses/
+│   ├── pre_analysis/         # 事前分析(中間発表の事前分析 1〜3・課題 2 の図)
+│   ├── followthrough/        # 聞いた・止められた行為が、その後に行われたか(重い行為だけの最初の版)
+│   ├── labels/               # 止めた場面のラベル(やめさせた / 直させた / 確認してから通した)、Codex 版
+│   ├── ask/                  # エージェントが自分から聞いた場面、返事と中身、前もっての禁止
+│   ├── rq1/  rq2/  rq3/       # 行為ごとの比較、止めた時点の手がかり、先取り
+│   ├── context/              # 開発人数・プロジェクトの年齢・利用期間
+│   ├── rules/                # 定義ファイルに後から足された規則の抜き出し
+│   ├── code/                 # 直させた場面で何を変えたか、コミットとの結び付け
+│   ├── sensitivity/          # ラベルの作り方を変えた感度分析
+│   └── viz/                  # 報告用の図
+├── tools/                    # show_session.py(セッションを読める Markdown に)、export_chat.py(チャットの記録)
+├── lib/                      # 共通部品(行為の分類 actions.py、md2pdf.py)
+├── data/                     # 生データと中間の表(サーバーのみ、git 管理外)
+│   ├── swe-chat/  repos/  derived/
+└── docs/                     # メモ(git 管理外)
+    ├── research/             # 研究の案・壁打ちの記録・タスク
+    ├── results/              # 結果のメモ
+    ├── papers/  figs/  slides/  inspection/  pilot/
 ```
+
+## 5. 実行
+
+すべての分析を順に作り直すときは `sh run_all.sh`(pipeline の後)。規則の確認は `docker compose run --rm -T app python tests/test_rules.py`。
+
+サーバー(`/mnt/data1/kazuki-h/co-agents`)で、リポジトリの直下から Docker で動かす。
+
+```sh
+docker compose run --rm -T app python <スクリプト>
+```
+
+図を描くもの(`figures.py`・`signals_figures.py`)は、matplotlib の設定の置き場として `-e MPLCONFIGDIR=/tmp/mpl` を付ける。日本語フォントは `matplotlib-fontja` で入る。
+
+### pipeline の実行順
+
+上から順に動かす。後のものは前の出力を読む。
+
+| 順 | スクリプト | 出力(data/derived/) |
+|---|---|---|
+| 1 | `pipeline/download.py` | `data/swe-chat/`(SWE-chat 本体) |
+| 2 | `pipeline/clone_repos.py` | `data/repos/`(全リポジトリ) |
+| 3 | `pipeline/defs_at_session.py` | `session_defs.parquet`(セッション時点の定義ファイル) |
+| 4 | `pipeline/settings_at_session.py` | `session_settings.parquet`(権限設定) |
+| 5 | `pipeline/tool_calls.py` | `tool_calls.parquet`(1 呼び出し 1 行、行為の分類と拒否・中断) |
+| 6 | `pipeline/permission_mode.py` | `tool_calls_mode.parquet`(＋権限モード) |
+| 7 | `pipeline/conditions.py` | `tool_calls_cond.parquet`(＋条件。分析はほぼこれを読む) |
+
+### 分析
+
+| スクリプト | 中身 |
+|---|---|
+| `analyses/pre_analysis/signals_overview.py` → `signals_figures.py` | 人の判断の信号がどれだけ・どこに出るか(課題 2 の図) |
+| `analyses/pre_analysis/two_agents.py` | Claude Code と Codex の比較 |
+| `analyses/pre_analysis/population_model.py` → `figures.py` | 行為・条件ごとの止められやすさ(事前分析 1・2 の図) |
+| `analyses/pre_analysis/common_rules.py` | 共通の規則を前半で作り後半で当てる(事前分析 3) |
+| `analyses/followthrough/followthrough.py` | 聞いた・止められた行為が、その後に行われたか(本分析 1) |
+| `analyses/labels/veto_labels.py` | 止めた場面すべてに、止めた後の会話 3 往復の行動からラベル(`veto_labels.parquet`)。下の多くはこれを読む |
+| `analyses/labels/split_stop.py` | やめさせた を、別の作業に移った / 質問で返した / 何もせず止まった に分ける |
+| `analyses/labels/codex_labels.py` | Codex の中断に同じ規則でラベル |
+| `analyses/ask/ask_2x2.py` | エージェントが自分から聞いた場面と、聞かずに実行した場面(`ask_units.parquet`) |
+| `analyses/ask/ask_content.py`、`prior_prohibition.py`、`ask_policy_eval.py` | 問いの中身、前もっての禁止、聞く基準の評価 |
+| `analyses/rq1/rq1.py`、`analyses/viz_summary.py` | 行為ごとの止められる率と、止めた後の内訳 |
+| `analyses/rq2/rq2.py` | 止めた時点の手がかりで、やめさせた / 直させた を当てる |
+| `analyses/rq3/rq3_interventions.py`、`rq3_rules.py` | 前の期間で作った基準で、後の期間の介入・後で足された規則を当てる |
+| `analyses/context/project_context.py` | 開発人数・プロジェクトの年齢・利用期間 |
+| `analyses/rules/def_rules.py` | 定義ファイルに後から足された「するな」「人に聞け」の規則(`def_rules.parquet`) |
+| `analyses/code/change_diff.py` | 直させた場面で何を変えたか、コミットとの結び付け |
+| `analyses/sensitivity/sens_labels.py` | ラベルの作り方を 24 通りに変えた感度分析 |
+| `analyses/viz/fig_freq_meaning.py` | MTG 報告の図 |
+| `analyses/labels/split_mix.py` | 止めた後の 4 区分(止めたまま / 別の作業に変えさせた / 確認してから通した / 直させた)の行為ごとの内訳 |
+| `analyses/sensitivity/skew.py`、`sens_split.py`、`by_model_check.py` | 人・セッションの偏り、見る範囲(会話の往復数)、モデルの違いでの確かめ |
+| `analyses/reasons/reason_types.py` | 止めた理由の文を決まった語で中身ごとに分ける(語の一覧は `lib/reason_words.py`) |
+| `analyses/trends/trends.py`、`position.py`、`tenure.py`、`by_model.py` | 月ごと・セッションの中の位置・利用期間・モデルごとの変化 |
+| `analyses/interrupts/turn_interrupts.py` | ターンの途中の中断(直前の行為、直後の発話) |
+| `analyses/repeat/repeat_veto.py` ほか | 同じ人が同じ行為を別のセッションでまた止めるか(繰り返し)と、その確かめ(層・モデル・id を補った人を除く)、間隔、中身、コマンドの特徴、聞く割合の持ち越し、聞きすぎの持ち越し |
+| `analyses/humanmd/draft_humanmd.py`、`draft_humanmd_filtered.py`、`decision_types.py`、`decision_talk.py`、`human_lines_within.py` | Human.md の試作、決定権に触れる止め方の型、人が自分で書く行 |
+| `analyses/cost/stop_cost.py` | 止めることの手間(再開までの時間・書いた文字数) |
+| `tools/show_session.py`、`tools/export_chat.py` | セッションを Markdown で読む、チャットの記録の書き出し |
+
+結果の数字のまとめは `docs/results/results_2026-12-03.md`、作業の経緯は `docs/research/worklog.md`。
