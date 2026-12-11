@@ -15,6 +15,7 @@ NAME = {"git_commit": "commit", "git_push": "push", "gh_pr_create": "PR の作�
         "git_merge": "git merge", "deploy": "deploy", "publish": "publish", "delete": "削除", "pkg_install": "依存の追加"}
 u = pd.read_parquet("data/derived/ask_units.parquet")
 u = u[u.strict.astype(bool) & (u.cell != "除外") & u.ts.notna()].copy()
+u = u.sort_values(["session_id", "t_unit", "act"], kind="stable").reset_index(drop=True)  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 u["ts"] = pd.to_datetime(u.ts, utc=True)
 u["name"] = u.act.map(NAME)
 t = u.groupby("name").agg(場面=("asked", "size"), 聞いた割合=("asked", "mean"),
@@ -58,7 +59,7 @@ res.to_csv("data/derived/ask_after_stop.csv")
 print("\n== 2. 前のセッションでその行為を止めたことがあると、後のセッションでエージェントは聞くか(重い行為の場面)")
 print(res.to_string())
 rng = np.random.default_rng(3)
-users = u.user_id.unique()
+users = np.sort(u.user_id.unique())
 idx = {x: g for x, g in u.groupby("user_id")}
 diffs = []
 for _ in range(500):

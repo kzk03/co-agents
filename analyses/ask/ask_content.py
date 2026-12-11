@@ -23,6 +23,7 @@ HOW = re.compile(r"(?i)\b(squash|rebase|amend|force[- ]?push|cherry-pick|separat
 
 u = pd.read_parquet("data/derived/ask_units.parquet")
 u = u[u.asked.astype(bool) & u.strict.astype(bool) & (u.cell != "除外")].copy()
+u = u.sort_values(["session_id", "t_unit", "act"], kind="stable").reset_index(drop=True)  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 
 
 def last_question(text):

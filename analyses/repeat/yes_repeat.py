@@ -11,7 +11,7 @@ u = pd.read_parquet("data/derived/ask_units.parquet")
 u = u[u.strict.astype(bool) & (u.cell != "除外")].copy()
 st = duckdb.sql("select session_id, min(timestamp) st from 'data/derived/tool_calls_cond.parquet' group by 1").df().set_index("session_id").st
 u["st"] = u.session_id.map(st)
-u = u.dropna(subset=["st"]).sort_values("st")
+u = u.dropna(subset=["st"]).sort_values(["st", "session_id", "t_unit"], kind="stable")  # 2026-12-03: 同じ時刻の並びを固定(前は実行ごとに「最初の答え」が変わった)
 asked = u[u.asked.astype(bool)]
 # (人, 行為) ごとに、最初に聞かれたセッションの答え
 first = asked.groupby(["user_id", "act"]).first()[["session_id", "st", "cell"]].rename(

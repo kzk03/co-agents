@@ -30,7 +30,7 @@ def ratio(z, strata):
 
 
 rng = np.random.default_rng(14)
-us = x.user_id.unique()
+us = np.sort(x.user_id.unique())
 ix = {k: g for k, g in x.groupby("user_id")}
 out = []
 for strata, name in [(["act"], "行為だけ"), (["act", "model"], "行為 × モデル")]:

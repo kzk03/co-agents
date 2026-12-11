@@ -30,6 +30,6 @@ res = pd.DataFrame(rows)
 res.to_csv("data/derived/aidev_review_reasons.csv", index=False)
 pd.set_option("display.width", 250)
 print(res.T.to_string())
-ex = rv[(rv.st == "CHANGES_REQUESTED")].body.dropna().astype(str)
+ex = rv[(rv.st == "CHANGES_REQUESTED")].sort_values(["pr_id", "body"], kind="stable").body.dropna().astype(str)
 for t in ex[ex.str.len() < 160].sample(6, random_state=2):
     print("  ", repr(re.sub(r"\s+", " ", t))[:140])

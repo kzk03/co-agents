@@ -22,10 +22,12 @@ with contextlib.redirect_stdout(buf):
 us = duckdb.sql("select session_id, any_value(user_id) user_id from 'data/derived/tool_calls_cond.parquet' group by 1").df().set_index("session_id").user_id
 ti = pd.read_parquet("data/derived/interrupt_labels.parquet")
 ti = ti[ti.label_k3 != "除外"].copy()
+ti = ti.sort_values(["session_id", "t"], kind="stable").reset_index(drop=True)  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 ti["user_id"] = ti.session_id.map(us)
 ti["grp"] = ti.action.map(group)
 v = pd.read_parquet("data/derived/veto_labels.parquet")
 v = v[~v.is_entireio.fillna(False) & (v.label_k3 != "除外")].copy()
+v = v.sort_values(["session_id", "t"], kind="stable").reset_index(drop=True)  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 v["grp"] = v.act.map(group)
 rng = np.random.default_rng(141)
 rows = []

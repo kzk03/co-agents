@@ -10,11 +10,14 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-c = duckdb.sql("""select user_id, session_id, min(timestamp) st,
-                         mode(perm_mode) filter (where perm_mode is not null) m,
-                         sum((outcome in ('rejected','interrupted') and action not in ('plan_approval','question'))::int) v
-                  from 'data/derived/tool_calls_cond.parquet' where not is_entireio group by 1, 2""").df()
-c = c[c.m.notna()].sort_values(["user_id", "st"])
+# 2026-12-03: mode() は同数のとき実行ごとに違う値を返していた。数の多い順・同数ならモード名の順で 1 つに決める
+c = duckdb.sql("""with t as (select * from 'data/derived/tool_calls_cond.parquet' where not is_entireio),
+                  mm as (select session_id, perm_mode m, row_number() over (partition by session_id order by count(*) desc, perm_mode) r
+                         from t where perm_mode is not null group by 1, 2)
+                  select t.user_id, t.session_id, min(t.timestamp) st, any_value(mm.m) m,
+                         sum((t.outcome in ('rejected','interrupted') and t.action not in ('plan_approval','question'))::int) v
+                  from t left join mm on mm.session_id = t.session_id and mm.r = 1 group by 1, 2""").df()
+c = c[c.m.notna()].sort_values(["user_id", "st", "session_id"], kind="stable")
 c["確認"] = c.m.isin(["default", "acceptEdits", "plan"])
 c["次の確認"] = c.groupby("user_id").確認.shift(-1)
 c = c[c.次の確認.notna()].copy()

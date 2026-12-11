@@ -20,6 +20,7 @@ rv = duckdb.sql("""select r.pr_id, r.user, r.body, p.repo_id from 'data/aidev/pr
                      and length(coalesce(r.body, '')) >= 10""").df()
 rv["types"] = rv.body.map(lambda s: frozenset(k for k in T if RX[k].search(str(s))))
 rv = rv[rv.types.map(len) > 0].drop_duplicates(["user", "pr_id"])
+rv = rv.sort_values(["user", "pr_id"], kind="stable").reset_index(drop=True)  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 rng = np.random.default_rng(17)
 pool = rv.types.tolist()
 same, other = [], []

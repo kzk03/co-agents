@@ -32,6 +32,7 @@ u["req"] = u.requested.astype("boolean").fillna(False).astype(str)
 u["mode"] = u.mode_group.fillna("記録なし")
 u["train"] = u.ts < SPLIT
 tr, te = u[u.train], u[~u.train].copy()
+te = te.sort_values(["session_id", "t_unit", "act"], kind="stable").reset_index(drop=True)  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 print(f"前の期間 {len(tr):,}(人が決めた {tr.y.sum()})、後の期間 {len(te):,}(人が決めた {te.y.sum()}、"
       f"うち聞かずに止められた {(te.cell == '聞かずに止められた').sum()}、聞いた {te.asked.sum()})")
 
@@ -73,7 +74,7 @@ M = {"rule_action": "行為だけの規則(でたらめの順)", "s_miss": "聞�
      "s_miss_user": "聞かずに止められやすさ×個人", "s_act": "Human.md(行為)", "s_act_req": "Human.md(行為×頼まれたか)",
      "s_act_req_mode": "Human.md(行為×頼まれたか×モード)", "s_act_req_user": "Human.md(行為×頼まれたか×個人)"}
 
-users = te.user_id.unique()
+users = np.sort(te.user_id.unique())
 idx = {x: np.flatnonzero(te.user_id.to_numpy() == x) for x in users}
 tie = rng.random(len(te))
 

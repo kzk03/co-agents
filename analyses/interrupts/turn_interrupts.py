@@ -86,5 +86,5 @@ print("\n== 4. 権限モードごとの、セッションあたりの中断(モ�
 print(d.groupby("mode").agg(セッション=("n", "size"), 中断の平均=("n", "mean"), 中断ありの割合=("n", lambda s: (s > 0).mean())).round(3).to_string())
 it.drop(columns=["text"]).to_parquet("data/derived/turn_interrupts.parquet", index=False)
 print("\n例(直後の発話):")
-for r in it[it.next.notna()].sample(10, random_state=4).itertuples():
+for r in it[it.next.notna()].sort_values(["session_id", "t"], kind="stable").sample(10, random_state=4).itertuples():
     print(f"  [{r.grp}] {str(r.next)[:110]!r}")

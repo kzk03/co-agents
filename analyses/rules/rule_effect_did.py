@@ -40,7 +40,7 @@ def obs_exp(t, col):
 
 rows = []
 rng = np.random.default_rng(10)
-repos = treated.repo_id.unique()
+repos = np.sort(treated.repo_id.unique())
 idx = {r: g for r, g in treated.groupby("repo_id")}
 for col, name in [("asked_i", "聞いた割合"), ("stop_i", "聞かずに止められた率")]:
     pre, post = obs_exp(treated[~treated.after], col), obs_exp(treated[treated.after], col)

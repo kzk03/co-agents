@@ -18,6 +18,7 @@ SELF = re.compile(r"(?i)\b(myself|i'?ll (do|run|handle|commit|push)|i will|let m
                   r"自分で|聞いて|確認して|しないで|やらないで|まだ|待って|不要|いらない")
 u = pd.read_parquet("data/derived/ask_units.parquet")
 a = u[u.asked.astype(bool) & u.strict.astype(bool) & (u.cell != "除外")]
+a = a.sort_values(["session_id", "t_unit", "act"], kind="stable")  # 2026-12-03: 入力の並びを固定(DuckDB の結果の順は実行ごとに変わり、乱数の当たり方が変わっていた)
 v = pd.read_parquet("data/derived/veto_labels.parquet")
 v = v[~v.is_entireio.fillna(False) & (v.label_k3 != "除外")]
 heavy = ["git_commit", "git_push", "gh_pr_create", "gh_pr_merge", "git_merge", "deploy", "publish", "delete", "pkg_install"]
