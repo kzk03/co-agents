@@ -8,3 +8,4 @@ services:
       - .:/work
     environment:
       - HF_TOKEN
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
