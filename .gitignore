@@ -23,3 +23,12 @@ docs/
 
 # 手元の写し(大容量)
 backups/
+
+# 論文の原稿(git 管理外)
+thesis/
+export/
+
+# 会話の作業用(git 管理外)
+.scratch_tmp/
+.claude/
+*.log
