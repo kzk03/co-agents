@@ -23,7 +23,7 @@
       触れていないものは「作業の中身への指示であって、その行為についての判断ではない」。
 
 出力
-  docs/results/humanmd_applicable.md   人ごとに「貼れる行」「書けなかった止め」を並べた 1 枚
+  docs/archive/humanmd/humanmd_applicable.md   人ごとに「貼れる行」「書けなかった止め」を並べた 1 枚
   data/derived/applicable_md.csv       もとになった項目と止め
 
 再現手順

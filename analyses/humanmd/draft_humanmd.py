@@ -6,7 +6,7 @@
   人の止め方 : 止めた後の内訳でいちばん多いもの(止めたまま / 別の作業に変えさせた / 確認してから通した / 直させた)
   例         : 止めた理由の文(短いもの 2 つ)
   根拠       : 止めたセッションの数、最初と最後の日付
-出力: docs/results/humanmd_examples.md(項目の多い人から 8 人分、人は A, B, … と呼ぶ)、data/derived/humanmd_items.parquet
+出力: docs/archive/humanmd/humanmd_examples.md(項目の多い人から 8 人分、人は A, B, … と呼ぶ)、data/derived/humanmd_items.parquet
 実行: docker compose run --rm -T app python analyses/humanmd/draft_humanmd.py
 """
 import re
@@ -70,5 +70,5 @@ for name, u in zip(string.ascii_uppercase, top):
         ex = " / ".join(f"「{x}」" for x in examples(u, r.grp, r.cond)) or "(理由の文なし)"
         lines.append(f"| {r.grp} | {r.cond} | {r.how} | {r.sessions} セッション({r.first:%m-%d}〜{r.last:%m-%d}) | {ex.replace('|', '/')} |")
     lines.append("")
-open("docs/results/humanmd_examples.md", "w").write("\n".join(lines))
-print("書き出し: docs/results/humanmd_examples.md")
+open("docs/archive/humanmd/humanmd_examples.md", "w").write("\n".join(lines))
+print("書き出し: docs/archive/humanmd/humanmd_examples.md")

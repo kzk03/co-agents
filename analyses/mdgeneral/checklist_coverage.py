@@ -19,7 +19,7 @@
 
 出力
   data/derived/checklist_coverage.csv     リポジトリ × 論点 の判定の集計
-  docs/results/humanmd_checklist.md       論点一覧(そのまま配れる形)+ 実例
+  docs/archive/humanmd/humanmd_checklist.md       論点一覧(そのまま配れる形)+ 実例
 
 再現手順
   docker compose run --rm -T app python analyses/mdgeneral/checklist_coverage.py(約 2 分)
@@ -116,7 +116,7 @@ print(pd.DataFrame({"論点の数": dist.index, "リポジトリ": dist.values,
                     "割合(%)": (dist.values / len(REPOS) * 100).round(1)}).to_string(index=False))
 print(f"  中央値 {cov.median():.0f} / 平均 {cov.mean():.2f} / 1 つ以上ある {(cov>0).mean()*100:.1f}%")
 
-with open("docs/results/humanmd_checklist.md", "w", encoding="utf-8") as f:
+with open("docs/archive/humanmd/humanmd_checklist.md", "w", encoding="utf-8") as f:
     f.write("""# 人に残す判断の論点一覧(Human.md チェックリスト)
 
 作り方: `analyses/mdgeneral/checklist_coverage.py`。実例は SWE-chat の 520 リポジトリの md の原文。
@@ -175,4 +175,4 @@ with open("docs/results/humanmd_checklist.md", "w", encoding="utf-8") as f:
 **ただし**、主張 105 より、前もって書ける止めは全体の **23.7%** だけ。
 ここを全部埋めても、人の止めの 4 分の 3 には届かない。
 """)
-print("\ndocs/results/humanmd_checklist.md を書いた")
+print("\ndocs/archive/humanmd/humanmd_checklist.md を書いた")

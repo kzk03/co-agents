@@ -13,7 +13,7 @@ already は「already + 済んだことを表す語」、wait は文頭・読点
 どう確認するか(Human.md の項目だけ):
   自分でやる → 「人がやる(エージェントはしない)」、まだ・待って → 「実行前に聞く」、しないで・不要 → 「しない。必要なら聞く」、
   確認してから通した → 「実行前に止まって見せる」
-出力: docs/results/humanmd_draft_v5.md、data/derived/humanmd_v5_items.parquet
+出力: docs/archive/humanmd/humanmd_draft_v5.md、data/derived/humanmd_v5_items.parquet
 実行: docker compose run --rm -T app python analyses/humanmd/draft_v2.py
 """
 import re
@@ -108,5 +108,5 @@ for r in h.head(40).itertuples():
 lines += ["", "## CLAUDE.md に回る項目(例)", "", "| 何を | どんなときに | 規則の型 | 根拠 | 例 |", "|---|---|---|---|---|"]
 for r in it[it.行き先 == "CLAUDE.md"].sort_values("セッション", ascending=False).head(15).itertuples():
     lines.append(f"| {r.何を} | {r.どんなときに} | {r.規則の型} | {r.セッション} セッション | {r.例} |")
-open("docs/results/humanmd_draft_v5.md", "w").write("\n".join(lines))
-print("書き出し: docs/results/humanmd_draft_v5.md")
+open("docs/archive/humanmd/humanmd_draft_v5.md", "w").write("\n".join(lines))
+print("書き出し: docs/archive/humanmd/humanmd_draft_v5.md")

@@ -2,7 +2,7 @@
 
 触れている = 理由の文に、止めた行為の語(commit・push など)があるか、
             「自分でやる・聞いてから・やらないで・まだ」のような、行為の決定権に触れる言い回しがある
-出力: docs/results/humanmd_examples_filtered.md、件数を表示
+出力: docs/archive/humanmd/humanmd_examples_filtered.md、件数を表示
 実行: docker compose run --rm -T app python analyses/humanmd/draft_humanmd_filtered.py
 """
 import re
@@ -49,5 +49,5 @@ for r in items.sort_values("sessions", ascending=False).head(40).itertuples():
     ex = [re.sub(r"\s+", " ", x).strip() for x in t if 6 <= len(x.strip()) <= 140 and not x.startswith("[")][:2]
     exs = " / ".join(f"「{x}」" for x in ex).replace("|", "/") or "(理由の文なし)"
     lines.append(f"| {names[r.user_id]} | {r.grp} | {r.cond} | {r.how} | {r.sessions} セッション | {exs} |")
-open("docs/results/humanmd_examples_filtered.md", "w").write("\n".join(lines))
-print("書き出し: docs/results/humanmd_examples_filtered.md")
+open("docs/archive/humanmd/humanmd_examples_filtered.md", "w").write("\n".join(lines))
+print("書き出し: docs/archive/humanmd/humanmd_examples_filtered.md")

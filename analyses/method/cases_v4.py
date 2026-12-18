@@ -8,7 +8,7 @@
   3. 両方(merge の項目と commit・push の項目)がある人から、PR の多い順に 8 人を書き出す。人は A〜H の記号で伏せる。
      項目ごとの根拠の数(場面の数・人が持った割合・PR の本数)を付ける。
 使ったデータ: humanmd_method.load() の入力、data/derived/self_merge_prs.csv(humanmd/self_merge.py)。
-出力: docs/results/humanmd_cases_v4.md(内部用、git に入れない)
+出力: docs/archive/humanmd/humanmd_cases_v4.md(内部用、git に入れない)
 再現: self_merge.py と humanmd_method.py の前提の後に docker compose run --rm -T app python analyses/method/cases_v4.py(乱数なし)
 """
 import sys
@@ -47,5 +47,5 @@ for k, u in enumerate(cand):
         name = "merge(ローカルの git merge を含むエージェントの呼び出し)" if r.何を == "merge" else r.何を
         L.append(f"| {name}{cond} | {r.どう確認するか} | 最近 {int(r.n)} 場面で人が持った割合 {r.h * 100:.0f}%{ch} |")
     L.append("")
-open("docs/results/humanmd_cases_v4.md", "w").write("\n".join(L))
+open("docs/archive/humanmd/humanmd_cases_v4.md", "w").write("\n".join(L))
 print("\n".join(L))

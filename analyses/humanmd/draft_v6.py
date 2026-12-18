@@ -2,7 +2,7 @@
 行動から取る項目: 「commit は人がやる」= commit が起きたセッションが 5 以上で、その 80% 以上を人が自分で commit した人(lib/self_commit.py)。
 確かめ(行動だけ): 人ごとにセッションを時刻順に前半・後半に分け、前半だけで項目を作ったとき、後半でも 80% 以上を自分で commit しているか
 (前半・後半とも commit が起きたセッションが 3 以上の人)。止めの言葉から作った項目と比べて、どれだけ人が増えるかも出す。
-出力: docs/results/humanmd_draft_v6.md、data/derived/humanmd_v6_items.parquet
+出力: docs/archive/humanmd/humanmd_draft_v6.md、data/derived/humanmd_v6_items.parquet
 実行: docker compose run --rm -T app python analyses/humanmd/draft_v6.py(先に draft_v5.py を流しておく)
 """
 import sys
@@ -48,5 +48,5 @@ for i, r in enumerate(pd.DataFrame(rows).sort_values("セッション", ascendin
     lines.append(f"| P{i + 1} | {r.何を} | {r.どう確認するか} | {r.例} | {r.期間} |")
 lines += ["", "## 前半だけで作った項目は後半でも成り立つか", "", "| 前半 | " + " | ".join(tab.columns) + " |", "|---|" + "---|" * len(tab.columns)]
 lines += [f"| {i} | " + " | ".join(str(x) for x in r) + " |" for i, r in zip(tab.index, tab.values)]
-open("docs/results/humanmd_draft_v6.md", "w").write("\n".join(lines))
-print("書き出し: docs/results/humanmd_draft_v6.md")
+open("docs/archive/humanmd/humanmd_draft_v6.md", "w").write("\n".join(lines))
+print("書き出し: docs/archive/humanmd/humanmd_draft_v6.md")

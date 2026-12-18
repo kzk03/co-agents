@@ -30,7 +30,7 @@
   data/derived/md_writes.parquet(session_id, text)、def_additions.parquet(repo_id, text)、tool_calls_cond.parquet(session_id, user_id,
   session_branch, is_entireio, action, outcome, feedback)、veto_labels.parquet(user_id, reason_text, is_entireio)、turn_interrupts.parquet(session_id, next)、
   data/swe-chat/checkpoints.parquet・commits.parquet(self_commit・self_push 経由)。is_entireio のセッションを除く。
-出力: data/derived/case_items_v3.csv(項目ごと: 名前, 何を, 根拠の種類の数(新), 種類, 根拠の種類の数(旧), 根拠)、docs/results/humanmd_cases_v3.md
+出力: data/derived/case_items_v3.csv(項目ごと: 名前, 何を, 根拠の種類の数(新), 種類, 根拠の種類の数(旧), 根拠)、docs/archive/humanmd/humanmd_cases_v3.md
 再現手順:
   入力を作る順: pipeline(tool_calls → permission_mode → conditions)→ analyses/interrupts/turn_interrupts.py → analyses/labels/veto_labels.py
     → analyses/humanmd/md_writes.py、pipeline/def_additions.py(data/repos の clone が要る)
@@ -329,5 +329,5 @@ if __name__ == "__main__":
         for r in lost.itertuples():
             L += [f"- {r.名前}: {r.何を}(新の根拠: {r.種類 if isinstance(r.種類, str) else 'なし'})"]
         L += [""]
-    open("docs/results/humanmd_cases_v3.md", "w").write("\n".join(L))
-    print("書き出し: data/derived/case_items_v3.csv、docs/results/humanmd_cases_v3.md")
+    open("docs/archive/humanmd/humanmd_cases_v3.md", "w").write("\n".join(L))
+    print("書き出し: data/derived/case_items_v3.csv、docs/archive/humanmd/humanmd_cases_v3.md")

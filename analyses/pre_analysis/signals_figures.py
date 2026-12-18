@@ -1,7 +1,7 @@
 """事前分析 ①② の図(signals_overview.py の出力から)。
 実行: docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc -e MPLCONFIGDIR=/tmp/mpl app \
         python analyses/pre_analysis/signals_figures.py
-出力: docs/figs/pre1_sessions_with_signal.png, docs/figs/pre2_by_mode.png
+出力: docs/archive/figs_2026-12-01/pre1_sessions_with_signal.png, docs/archive/figs_2026-12-01/pre2_by_mode.png
 """
 import matplotlib_fontja  # noqa: F401
 import matplotlib.pyplot as plt
@@ -39,7 +39,7 @@ ax.set_title("図A 人の判断の信号は、どれくらいのセッション�
 fig.text(0.01, 0.01, "Claude Code 9,844 セッション(entireio/cli を除く)。※ は粗い判定(データ側のラベル / 正規表現)",
          fontsize=8, color=INK2)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
-fig.savefig("docs/figs/pre1_sessions_with_signal.png", dpi=200)
+fig.savefig("docs/archive/figs_2026-12-01/pre1_sessions_with_signal.png", dpi=200)
 
 bm = pd.read_csv("data/derived/signals_by_mode.csv").set_index("mode")
 modes = [("default", "default\n(毎回確認)"), ("acceptEdits", "acceptEdits"),
@@ -60,7 +60,7 @@ ax.legend(frameon=False, fontsize=9, loc="upper right")
 ax.grid(axis="x", visible=False)
 ax.set_title("図B 確認の画面での拒否は auto で 1/6 に減るが、発話での押し返しは減らない")
 fig.tight_layout()
-fig.savefig("docs/figs/pre2_by_mode.png", dpi=200)
+fig.savefig("docs/archive/figs_2026-12-01/pre2_by_mode.png", dpi=200)
 print("ok")
 
 # ---- 図C: Claude Code と Codex の比較(two_agents.py の出力) ----
@@ -83,5 +83,5 @@ ax.legend(frameon=False, fontsize=9, loc="upper left")
 ax.grid(axis="x", visible=False)
 ax.set_title("図C Claude Code と Codex で、人が止める頻度はほぼ同じ")
 fig.tight_layout()
-fig.savefig("docs/figs/pre3_two_agents.png", dpi=200)
+fig.savefig("docs/archive/figs_2026-12-01/pre3_two_agents.png", dpi=200)
 print("ok C")

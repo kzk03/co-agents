@@ -1,6 +1,6 @@
 """DDD10: Human.md の試作 第 7 版。第 6 版(止めの言葉 + 行動の「commit は人がやる」)に、行動の「push は人がやる」(self_push.py と同じ判定)を足す。
 commit を持つ人は push も持つので、push の項目は「commit は任せてよいが push は人がやる」として書く。
-出力: docs/results/humanmd_draft_v7.md、data/derived/humanmd_v7_items.parquet
+出力: docs/archive/humanmd/humanmd_draft_v7.md、data/derived/humanmd_v7_items.parquet
 実行: docker compose run --rm -T app python analyses/humanmd/draft_v7.py(先に draft_v6.py・self_push.py を流しておく)
 """
 import contextlib
@@ -35,5 +35,5 @@ lines = ["# Human.md の試作 第 7 版(ログから機械的に作った例)",
          "## 行動から取った項目の例(push だけ持つ人)", "", "| 人 | 何を | どう確認するか | 根拠 |", "|---|---|---|---|"]
 for i, r in enumerate(pd.DataFrame(rows).query("user_id in @only_push").sort_values("セッション", ascending=False).head(15).itertuples()):
     lines.append(f"| Q{i + 1} | {r.何を} | {r.どう確認するか} | {r.例} |")
-open("docs/results/humanmd_draft_v7.md", "w").write("\n".join(lines))
-print("書き出し: docs/results/humanmd_draft_v7.md")
+open("docs/archive/humanmd/humanmd_draft_v7.md", "w").write("\n".join(lines))
+print("書き出し: docs/archive/humanmd/humanmd_draft_v7.md")

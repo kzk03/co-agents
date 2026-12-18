@@ -7,7 +7,7 @@ README の書式(何を / どんなときに / 誰が決めるか / どう確認
 使い方(リポジトリの直下で):
   docker compose run --rm -T app python tools/make_humanmd.py --top 3          # 項目の多い 3 人分
   docker compose run --rm -T app python tools/make_humanmd.py --user <user_id>
-出力: docs/results/humanmd_users/<名前>.md(user_id は書かない。名前は person-1, person-2, …)
+出力: docs/archive/humanmd/humanmd_users/<名前>.md(user_id は書かない。名前は person-1, person-2, …)
 """
 import argparse
 import contextlib
@@ -26,7 +26,7 @@ with contextlib.redirect_stdout(buf):
     ns = runpy.run_path("analyses/humanmd/draft_v5.py", run_name="v3")
 v, it = ns["v"], ns["it"]
 users = [a.user] if a.user else it[it.行き先 != "書かない"].groupby("user_id").size().sort_values(ascending=False).head(a.top).index.tolist()
-out = Path("docs/results/humanmd_users")
+out = Path("docs/archive/humanmd/humanmd_users")
 out.mkdir(parents=True, exist_ok=True)
 WHO = {"Human.md": "人", "CLAUDE.md": "エージェント(規則に従う)"}
 

@@ -9,7 +9,7 @@
   項目は (何を, 誰が) ごとにまとめ、根拠の種類の数を付ける。根拠が 2 種類以上の項目を「確かな項目」とする。
 使ったデータ: data/derived/tool_calls_cond.parquet、veto_labels.parquet、turn_interrupts.parquet、md_writes.parquet、
   data/swe-chat/checkpoints.parquet・commits.parquet(self_push.py 経由)。is_entireio を除く。
-出力: data/derived/case_items_v2.csv(項目ごとの根拠)、docs/results/humanmd_cases_v2.md(事例)。
+出力: data/derived/case_items_v2.csv(項目ごとの根拠)、docs/archive/humanmd/humanmd_cases_v2.md(事例)。
 再現: pipeline → analyses/interrupts/turn_interrupts.py → analyses/labels/veto_labels.py → analyses/humanmd/md_writes.py の後に
   docker compose run --rm -T app python analyses/humanmd/case_studies_v2.py
   乱数は使わない。
@@ -114,5 +114,5 @@ for r in g[g.根拠の種類の数 >= 2].sort_values("根拠の種類の数", as
 L += ["## 根拠が 1 種類の項目(言葉・書いた規則だけのものから 15 件)", ""]
 for r in g[(g.根拠の種類の数 == 1) & (g.種類 != "自分でやる")].head(15).itertuples():
     L += [f"- {names[r.user_id]}: {r.何を_基本}({r.種類}) {r.根拠[0][:200]}"]
-open("docs/results/humanmd_cases_v2.md", "w").write("\n".join(L))
-print("書き出し: docs/results/humanmd_cases_v2.md")
+open("docs/archive/humanmd/humanmd_cases_v2.md", "w").write("\n".join(L))
+print("書き出し: docs/archive/humanmd/humanmd_cases_v2.md")

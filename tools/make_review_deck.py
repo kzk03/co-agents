@@ -12,20 +12,20 @@
   この資料のために計算し直してはいない。
 
 出力
-  docs/slides/review/co-agents-review.pptx
-  docs/slides/review/co-agents-review.html → 同じ場所に .pdf
+  docs/archive/slides/review_2026-12-10/co-agents-review.pptx
+  docs/archive/slides/review_2026-12-10/co-agents-review.html → 同じ場所に .pdf
 
 実行
   docker compose run --rm -T -e UV_CACHE_DIR=/tmp/uvc -e UV_PROJECT_ENVIRONMENT=/tmp/venv2 app sh -c \
     "uv venv /tmp/venv2 >/dev/null 2>&1; uv pip install -q --python /tmp/venv2 python-pptx; \
      /tmp/venv2/bin/python tools/make_review_deck.py"
-  sh tools/html2pdf.sh docs/slides/review/co-agents-review.html
+  sh tools/html2pdf.sh docs/archive/slides/review_2026-12-10/co-agents-review.html
 """
 import html
 import os
 import shutil
 
-OUT = "docs/slides/review"
+OUT = "docs/archive/slides/review_2026-12-10"
 os.makedirs(OUT, exist_ok=True)
 FIGS = "docs/figs/paper"
 
@@ -479,11 +479,11 @@ add("成果物の置き場",
         ["全体を通した解説", "`docs/explain/co-agents-full.pdf`(約 35 ページ)"],
         ["問いごとの一覧", "`docs/knowledge/co-agents 現状.md`"],
         ["分析どうしのつながり", "`docs/knowledge/` を Obsidian で開く(`地図.canvas`)"],
-        ["並行の分析の詳細", "`docs/explain/parallel-oversight.pdf`"],
+        ["並行の分析の詳細", "`docs/archive/explain/parallel-oversight.pdf`"],
         ["2 つのデータの比べ", "`docs/research/data_compare.md`"],
         ["作業の経緯・再現手順", "`docs/research/worklog.md`"],
         ["論文", "`thesis/main.pdf`"],
-        ["このスライド", "`docs/slides/review/co-agents-review.{pptx,pdf}`"]]),
+        ["このスライド", "`docs/archive/slides/review_2026-12-10/co-agents-review.{pptx,pdf}`"]]),
     note="生成器は tools/make_review_deck.py(1 つの原稿から pptx と HTML→PDF を出す)。")
 
 

@@ -9,7 +9,7 @@
   (4) 計画の拒否の言葉: 計画の承認(plan_approval)を拒否したときの理由の文のうち、(3) と同じ判定か、決定権の言い回し(自分で・待って・まだ・公開しないで など)に当たるもの。
 使ったデータ: data/derived/tool_calls_cond.parquet(is_entireio を除く)、data/swe-chat/checkpoints.parquet・commits.parquet(self_push.py 経由)、
   data/derived/humanmd_v5_items.parquet、data/derived/md_writes.parquet。
-出力: data/derived/case_studies.csv(人ごとの根拠の数と要約)、docs/results/humanmd_cases.md(上位の人の事例)。
+出力: data/derived/case_studies.csv(人ごとの根拠の数と要約)、docs/archive/humanmd/humanmd_cases.md(上位の人の事例)。
 再現: pipeline → analyses/humanmd/draft_v5.py → analyses/humanmd/md_writes.py の後に
   docker compose run --rm -T app python analyses/humanmd/case_studies.py
   乱数は使わない(並べ方は根拠の種類の数 → 根拠の量の順)。
@@ -120,5 +120,5 @@ for r in S.head(12).itertuples():
         hm.append(f"{it.何を}: {it.どう確認するか}")
     if hm:
         L += ["取り出せる Human.md の項目:", ""] + [f"- {x}" for x in hm] + [""]
-open("docs/results/humanmd_cases.md", "w").write("\n".join(L))
-print("書き出し: docs/results/humanmd_cases.md")
+open("docs/archive/humanmd/humanmd_cases.md", "w").write("\n".join(L))
+print("書き出し: docs/archive/humanmd/humanmd_cases.md")
